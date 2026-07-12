@@ -1,0 +1,213 @@
+<!-- @dsCard group="Pages" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>README Roast — v2 (dark / terminal)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0b0a'/%3E%3Ctext x='6' y='23' font-family='monospace' font-size='18' fill='%233fe06b'%3E%3E_%3C/text%3E%3C/svg%3E">
+<style>
+/* committed dark: the "2am" identity is dark for everyone, regardless of the
+   OS light/dark preference (no auto-switch to light). */
+:root {
+  color-scheme: dark;
+  --bg: #0c0b0a;
+  --bg-2: #10130f;
+  --bg-3: #161a14;
+  --fg: #e6ebe3;
+  --muted: #7f8a7c;
+  --border: #232a20;
+
+  /* ===== THEME ACCENT — swap these two to change the whole vibe =====
+     terminal green (current):  #3fe06b  /  rgba(63,224,107,.12)
+     ember orange (previous):   #ff7a2f  /  rgba(255,122,47,.12)
+     to revert to orange: put the orange values back here AND in the
+     favicon fill (%233fe06b -> %23ff7a2f) below. that's the whole change. */
+  --accent: #3fe06b;
+  --accent-weak: rgba(63,224,107,.12);
+
+  --danger: #ff6b6b;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh;
+  background:
+    radial-gradient(900px 420px at 50% -8%, var(--accent-weak), transparent 70%),
+    var(--bg);
+  color: var(--fg); font-family: var(--mono); line-height: 1.55;
+  padding: clamp(28px, 6vw, 72px) 20px 40px; display: flex; justify-content: center;
+  text-transform: lowercase;
+}
+main { width: 100%; max-width: 680px; display: flex; flex-direction: column; }
+
+/* ---- hero: terminal prompt ---- */
+.prompt { color: var(--muted); font-size: 0.85rem; margin: 0 0 10px; }
+.prompt .accent { color: var(--accent); }
+h1 {
+  margin: 0; font-family: var(--mono); font-size: clamp(2.1rem, 7.5vw, 3.2rem);
+  font-weight: 700; letter-spacing: 0; line-height: 1.05;
+}
+.tagline {
+  margin: 12px 0 0; font-size: 0.98rem; color: var(--accent);
+}
+.tagline .cursor {
+  display: inline-block; width: 0.55ch; background: var(--accent);
+  margin-left: 1px; animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.blurb { margin: 14px 0 26px; max-width: 54ch; color: var(--muted); font-size: 0.95rem; }
+.blurb em { font-style: normal; color: var(--fg); }
+
+/* ---- input as hero ---- */
+.bar {
+  display: flex; align-items: stretch; gap: 0;
+  background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; transition: border-color .15s, box-shadow .15s;
+}
+.bar:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-weak); }
+.bar .caret { display: flex; align-items: center; padding: 0 4px 0 16px; color: var(--accent); font-weight: 700; }
+#url {
+  flex: 1 1 auto; min-width: 0; padding: 16px 12px; font-size: 1rem; font-family: var(--mono);
+  color: var(--fg); background: transparent; border: none; outline: none; text-transform: lowercase;
+}
+#url::placeholder { color: var(--muted); }
+#submit {
+  padding: 0 24px; font-weight: 700; border: none; cursor: pointer; color: #14100c;
+  background: var(--accent); font-family: var(--mono); font-size: 0.95rem; text-transform: lowercase;
+}
+#submit:hover { filter: brightness(1.06); }
+
+/* ---- collapsible options ---- */
+.options { margin-top: 14px; }
+.options > summary {
+  display: inline-flex; align-items: center; gap: 6px; width: max-content; cursor: pointer;
+  list-style: none; font-size: 0.8rem; color: var(--muted); user-select: none;
+}
+.options > summary::-webkit-details-marker { display: none; }
+.options > summary::before { content: "▸"; font-size: 0.8em; transition: transform .15s; }
+.options[open] > summary::before { transform: rotate(90deg); }
+.controls { display: flex; flex-wrap: wrap; gap: 20px 40px; margin-top: 14px; }
+.ctrl { flex: 1 1 230px; display: flex; flex-direction: column; gap: 8px; }
+.ctrl-head { font-size: 0.8rem; color: var(--muted); }
+.ctrl-head b { color: var(--accent); font-weight: 700; }
+.ctrl input[type="range"] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 3px; border-radius: 999px;
+  background: var(--border); cursor: pointer;
+}
+.ctrl input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--bg);
+}
+.ctrl input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+.ticks { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--muted); }
+
+/* ---- result: styled like a README.md file ---- */
+#result { margin-top: 30px; }
+.file {
+  background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+}
+.file-tab {
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+  background: var(--bg-3); border-bottom: 1px solid var(--border);
+}
+.dots { display: flex; gap: 6px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+.filename { font-size: 0.82rem; color: var(--muted); }
+.filename .repo { color: var(--fg); }
+.file-actions { margin-left: auto; display: flex; gap: 8px; }
+.ghost {
+  padding: 5px 11px; font-size: 0.78rem; color: var(--accent); background: transparent;
+  border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-family: var(--mono); text-transform: lowercase;
+}
+.ghost:hover { background: var(--accent-weak); }
+
+.rendered { padding: 22px; font-family: var(--sans); font-size: 1rem; line-height: 1.62; text-transform: none; }
+.rendered > :first-child { margin-top: 0; }
+.rendered > :last-child { margin-bottom: 0; }
+.rendered h1, .rendered h2, .rendered h3 { line-height: 1.25; letter-spacing: -0.01em; margin: 1.4em 0 0.5em; font-family: var(--sans); }
+.rendered h1 { font-size: 1.6rem; }
+.rendered h2 { font-size: 1.25rem; padding-bottom: 0.2em; border-bottom: 1px solid var(--border); }
+.rendered p { margin: 0.7em 0; }
+.rendered ul { margin: 0.7em 0; padding-left: 1.4em; }
+.rendered li { margin: 0.25em 0; }
+.rendered strong { font-weight: 700; }
+.rendered em { font-style: italic; }
+.rendered code { font-family: var(--mono); font-size: 0.88em; background: var(--accent-weak); padding: 0.12em 0.4em; border-radius: 5px; }
+.rendered pre.code { margin: 0.9em 0; padding: 14px 16px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; overflow-x: auto; }
+.rendered pre.code code { background: none; padding: 0; font-size: 0.85rem; line-height: 1.5; }
+
+footer { margin-top: 42px; color: var(--muted); font-size: 0.76rem; }
+footer .accent { color: var(--accent); }
+</style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="prompt"><span class="accent">~/readme-roast</span> <span class="accent">❯</span> roast --please</p>
+      <h1>readme roast</h1>
+      <p class="tagline">your readme, but like a human wrote it at 2am<span class="cursor">&nbsp;</span></p>
+      <p class="blurb">
+        paste a github repo. we grab its readme and rewrite it the way a tired,
+        slightly annoyed human would — no buzzwords, no emoji, no <em>blazingly fast</em>.
+      </p>
+    </header>
+
+    <form id="roast-form">
+      <div class="bar">
+        <span class="caret">❯</span>
+        <input id="url" type="text" value="octocat/hello-world" placeholder="paste a repo… owner/repo or a github url">
+        <button id="submit" type="button">roast it</button>
+      </div>
+    </form>
+
+    <details class="options" open>
+      <summary>options</summary>
+      <div class="controls">
+        <label class="ctrl">
+          <span class="ctrl-head">how mean · <b>medium</b></span>
+          <input type="range" min="1" max="3" step="1" value="2">
+          <span class="ticks"><span>mild</span><span>medium</span><span>savage</span></span>
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-head">length · <b>medium</b></span>
+          <input type="range" min="1" max="3" step="1" value="2">
+          <span class="ticks"><span>short</span><span>medium</span><span>long</span></span>
+        </label>
+      </div>
+    </details>
+
+    <section id="result">
+      <div class="file">
+        <div class="file-tab">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="filename"><span class="repo">octocat/hello-world</span> / readme.md</span>
+          <span class="file-actions">
+            <button class="ghost" type="button">see the boring original</button>
+            <button class="ghost" type="button">copy</button>
+          </span>
+        </div>
+        <div class="rendered">
+          <h1>hello-world</h1>
+          <p>so yeah, this is hello-world. it prints "hello world". groundbreaking stuff,
+            truly. honestly not sure why this needs a readme but here we are.</p>
+          <h2>install</h2>
+          <p>just grab it, i guess:</p>
+          <pre class="code"><code>npm install hello-world</code></pre>
+          <h2>usage</h2>
+          <ul>
+            <li>import the thing</li>
+            <li>call the thing</li>
+            <li>it says hello. that's the whole feature set, don't get excited</li>
+          </ul>
+          <p>licensed under <strong>mit</strong>, <em>not that anyone reads that part</em>.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>runs on a raspberry pi <span class="accent">·</span> rewrites via groq</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+
+# Local Claude Code settings (machine-specific)
+.claude/settings.local.json
+
+# Deployment config — server paths, ports and service definitions are
+# specific to my box, so they're kept out of the public repo.
+deploy/

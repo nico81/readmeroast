@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>README Roast — your readme, but like a human wrote it at 2am</title>
+  <meta name="description" content="Paste a GitHub repo and get its README rewritten like a tired, slightly annoyed human dashed it off at 2am. No buzzwords, no emoji.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0b0a'/%3E%3Ctext x='6' y='23' font-family='monospace' font-size='18' fill='%233fe06b'%3E%3E_%3C/text%3E%3C/svg%3E">
+
+  <!-- social / X preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="README Roast">
+  <meta property="og:url" content="https://readmeroast.com/">
+  <meta property="og:title" content="README Roast">
+  <meta property="og:description" content="your readme, but like a human wrote it at 2am. paste a github repo, get it rewritten by a tired, unimpressed human.">
+  <meta property="og:image" content="https://readmeroast.com/og.png?v=1">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="README Roast — your readme, but like a human wrote it at 2am">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="README Roast">
+  <meta name="twitter:description" content="your readme, but like a human wrote it at 2am.">
+  <meta name="twitter:image" content="https://readmeroast.com/og.png?v=1">
+  <meta name="twitter:image:alt" content="README Roast — your readme, but like a human wrote it at 2am">
+
+  <!-- set theme before paint to avoid a flash; default dark -->
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark"; }
+    catch (e) { document.documentElement.dataset.theme = "dark"; }
+  </script>
+
+  <!-- ?v= busts Cloudflare's edge cache on each deploy; bump it when you change css/js -->
+  <link rel="stylesheet" href="style.css?v=10">
+</head>
+<body>
+  <button id="theme-toggle" class="theme-toggle" type="button" title="toggle light/dark">light</button>
+  <main>
+    <header>
+      <p class="prompt"><span class="accent">~/readme-roast</span> <span class="accent">❯</span> roast --please</p>
+      <h1>readme roast</h1>
+      <p class="tagline">your readme, but like a human wrote it at 2am<span class="cursor">&nbsp;</span></p>
+      <p class="blurb">
+        paste a github repo. we grab its readme and rewrite it the way a tired,
+        slightly annoyed human would — no buzzwords, no emoji, no <em>blazingly fast</em>.
+      </p>
+    </header>
+
+    <form id="roast-form" autocomplete="off">
+      <div class="bar">
+        <span class="caret">❯</span>
+        <input
+          id="url"
+          type="text"
+          name="url"
+          placeholder="paste a repo… owner/repo or a github url"
+          autocapitalize="off"
+          spellcheck="false"
+          required
+        >
+        <button id="submit" type="submit">roast it</button>
+      </div>
+    </form>
+
+    <details class="options">
+      <summary>options</summary>
+      <div class="controls">
+        <label class="ctrl">
+          <span class="ctrl-head">how mean · <b id="meanness-val">savage</b></span>
+          <input type="range" id="meanness" min="1" max="3" step="1" value="3">
+          <span class="ticks"><span>mild</span><span>medium</span><span>savage</span></span>
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-head">length · <b id="length-val">medium</b></span>
+          <input type="range" id="length" min="1" max="3" step="1" value="2">
+          <span class="ticks"><span>short</span><span>medium</span><span>long</span></span>
+        </label>
+      </div>
+    </details>
+
+    <p id="status" class="status" hidden></p>
+
+    <section id="result" hidden>
+      <div class="file">
+        <div class="file-tab">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="filename"><span class="repo" id="repo-name"></span> / readme.md</span>
+          <span class="file-actions">
+            <button id="toggle-original" class="ghost" type="button" aria-pressed="false">see the boring original</button>
+            <button id="copy" class="ghost" type="button">copy</button>
+          </span>
+        </div>
+        <div id="roasted" class="rendered"></div>
+        <pre id="original" class="original" hidden></pre>
+      </div>
+    </section>
+
+    <footer>
+      <span>runs on a raspberry pi <span class="accent">·</span> rewrites via groq</span>
+      <span class="credit">made by
+        <a href="https://x.com/nicoemanuelli" target="_blank" rel="noopener noreferrer">@nicoemanuelli</a>
+        <span class="accent">·</span>
+        <a href="https://github.com/nico81" target="_blank" rel="noopener noreferrer">github</a>
+        <span class="accent">·</span>
+        <a href="https://www.buymeacoffee.com/nicoemanuelli" target="_blank" rel="noopener noreferrer">buy me a coffee</a>
+      </span>
+    </footer>
+  </main>
+
+  <script src="app.js?v=8"></script>
+</body>
+</html>

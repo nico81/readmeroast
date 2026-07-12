@@ -1,0 +1,167 @@
+<!-- @dsCard group="Pages" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>README Roast — page</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #faf9f7;
+  --bg-2: #ffffff;
+  --fg: #1c1917;
+  --muted: #78716c;
+  --border: #e7e2db;
+  --accent: #d9480f;   /* ember */
+  --accent-weak: #fbe9e0;
+  --danger: #e03131;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px -12px rgba(0,0,0,.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0e0d; --bg-2: #1a1917; --fg: #f5f3f0; --muted: #a8a29e;
+    --border: #2a2724; --accent: #ff8a4c; --accent-weak: #2a1a10; --danger: #ff6b6b;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px -16px rgba(0,0,0,.7);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh;
+  background: radial-gradient(1200px 500px at 50% -10%, var(--accent-weak), transparent 70%), var(--bg);
+  color: var(--fg); font-family: var(--sans); line-height: 1.55;
+  padding: clamp(24px, 6vw, 64px) 20px 40px; display: flex; justify-content: center;
+}
+main { width: 100%; max-width: 720px; display: flex; flex-direction: column; }
+.hero { margin-bottom: 28px; }
+h1 { margin: 0; font-size: clamp(2.4rem, 8vw, 3.6rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; }
+.tagline { margin: 8px 0 0; font-family: var(--mono); font-size: 0.95rem; color: var(--accent); }
+.blurb { margin: 14px 0 0; max-width: 52ch; color: var(--muted); font-size: 1rem; }
+.blurb em { font-style: italic; }
+#roast-form { display: flex; gap: 10px; flex-wrap: wrap; }
+#url {
+  flex: 1 1 300px; min-width: 0; padding: 14px 16px; font-size: 1rem; font-family: var(--mono);
+  color: var(--fg); background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius);
+}
+#url::placeholder { color: var(--muted); opacity: .8; }
+button { font-family: var(--sans); font-size: 1rem; border-radius: var(--radius); cursor: pointer; }
+#submit { padding: 14px 22px; font-weight: 600; border: none; color: #fff; background: var(--accent); }
+.options { margin-top: 16px; }
+.options > summary {
+  display: inline-flex; align-items: center; gap: 6px; width: max-content; cursor: pointer; list-style: none;
+  font-family: var(--mono); font-size: 0.82rem; color: var(--muted); user-select: none;
+}
+.options > summary::-webkit-details-marker { display: none; }
+.options > summary::before { content: "▸"; font-size: 0.8em; transition: transform .15s; }
+.options[open] > summary::before { transform: rotate(90deg); }
+.controls { display: flex; flex-wrap: wrap; gap: 22px 40px; margin-top: 16px; }
+.ctrl { flex: 1 1 240px; display: flex; flex-direction: column; gap: 8px; }
+.ctrl-head { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
+.ctrl-head b { color: var(--accent); font-weight: 600; }
+.ctrl input[type="range"] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 999px;
+  background: var(--border); cursor: pointer;
+}
+.ctrl input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--bg-2); box-shadow: 0 1px 3px rgba(0,0,0,.3);
+}
+.ctrl input[type="range"]::-moz-range-thumb {
+  width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg-2);
+}
+.ticks { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.7rem; color: var(--muted); }
+#result { margin-top: 26px; }
+.result-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.repo-chip {
+  font-family: var(--mono); font-size: 0.85rem; color: var(--muted); background: var(--bg-2);
+  border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px;
+}
+.result-actions { display: flex; gap: 8px; }
+.ghost { padding: 7px 13px; font-size: 0.85rem; color: var(--accent); background: transparent; border: 1px solid var(--border); border-radius: var(--radius); }
+.doc {
+  margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg-2);
+  border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 20px; font-family: var(--mono); font-size: 0.9rem; line-height: 1.65;
+}
+.rendered { font-family: var(--sans); font-size: 1rem; line-height: 1.6; white-space: normal; }
+.rendered > :first-child { margin-top: 0; }
+.rendered > :last-child { margin-bottom: 0; }
+.rendered h1, .rendered h2, .rendered h3 { line-height: 1.25; letter-spacing: -0.01em; margin: 1.4em 0 0.5em; }
+.rendered h1 { font-size: 1.7rem; }
+.rendered h2 { font-size: 1.3rem; padding-bottom: 0.2em; border-bottom: 1px solid var(--border); }
+.rendered p { margin: 0.7em 0; }
+.rendered ul { margin: 0.7em 0; padding-left: 1.4em; }
+.rendered li { margin: 0.25em 0; }
+.rendered strong { font-weight: 700; }
+.rendered em { font-style: italic; }
+.rendered code { font-family: var(--mono); font-size: 0.88em; background: var(--accent-weak); padding: 0.12em 0.4em; border-radius: 5px; }
+.rendered pre.code { margin: 0.9em 0; padding: 14px 16px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; overflow-x: auto; }
+.rendered pre.code code { background: none; padding: 0; font-size: 0.85rem; line-height: 1.5; }
+footer { margin-top: 40px; color: var(--muted); font-size: 0.8rem; font-family: var(--mono); }
+</style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <h1>README&nbsp;Roast</h1>
+      <p class="tagline">your readme, but like a human wrote it at 2am</p>
+      <p class="blurb">
+        paste a github repo. we grab its readme and rewrite it the way a tired,
+        slightly annoyed human would — no buzzwords, no emoji, no <em>blazingly fast</em>.
+      </p>
+    </header>
+
+    <form id="roast-form">
+      <input id="url" type="text" value="octocat/hello-world" placeholder="owner/repo  ·  or  https://github.com/owner/repo">
+      <button id="submit" type="button">roast it</button>
+    </form>
+
+    <details class="options" open>
+      <summary>options</summary>
+      <div class="controls">
+        <label class="ctrl">
+          <span class="ctrl-head">how mean · <b>medium</b></span>
+          <input type="range" min="1" max="3" step="1" value="2">
+          <span class="ticks"><span>mild</span><span>medium</span><span>savage</span></span>
+        </label>
+        <label class="ctrl">
+          <span class="ctrl-head">length · <b>medium</b></span>
+          <input type="range" min="1" max="3" step="1" value="2">
+          <span class="ticks"><span>short</span><span>medium</span><span>long</span></span>
+        </label>
+      </div>
+    </details>
+
+    <section id="result">
+      <div class="result-head">
+        <span class="repo-chip">octocat/hello-world</span>
+        <div class="result-actions">
+          <button class="ghost" type="button">show original</button>
+          <button class="ghost" type="button">copy</button>
+        </div>
+      </div>
+
+      <div class="doc rendered">
+        <h1>hello-world</h1>
+        <p>so yeah, this is hello-world. it prints "hello world". groundbreaking stuff,
+          truly. honestly not sure why this needs a readme but here we are.</p>
+        <h2>install</h2>
+        <p>just grab it, i guess:</p>
+        <pre class="code"><code>npm install hello-world</code></pre>
+        <h2>usage</h2>
+        <ul>
+          <li>import the thing</li>
+          <li>call the thing</li>
+          <li>it says hello. that's the whole feature set, don't get excited</li>
+        </ul>
+        <p>licensed under <strong>mit</strong>, <em>not that anyone reads that part</em>.</p>
+      </div>
+    </section>
+
+    <footer><span>runs on a raspberry pi · rewrites via groq</span></footer>
+  </main>
+</body>
+</html>
